@@ -1,0 +1,65 @@
+product_vision_task:
+  description: >
+    Create a comprehensive product vision document for the Minesweeper game.
+    Define the core gameplay mechanics, target audience, game features, difficulty levels,
+    and overall user experience. user can use mouse click to play the game. Consider modern game design principles and user engagement strategies.
+  expected_output: >
+    A detailed product vision document that includes:
+    - Game concept and core mechanics
+    - Target audience and user personas
+    - Feature list and specifications
+    - User interface requirements, user can use mouse click to play the game.
+    - Monetization strategy (if applicable)
+    - Success metrics and KPIs
+  agent: product_manager
+
+development_task:
+  description: >
+    Develop the complete Minesweeper game code based on the product requirements.
+    Implement the game logic, user interface, game board generation, mine placement,
+    cell revealing mechanics, flagging system, and win/lose conditions.
+    Ensure the code is clean, well-documented, and follows best practices.
+    Save the generated code to a file called 'src/minersweeper_game.py' in the project root.
+    CRITICAL: Fix the existing bug where "SystemButtonFace" color name causes TclError.
+    Use standard color names like "#d9d9d9" or "lightgray" instead of system-specific color names.
+  expected_output: >
+    Complete, functional Minesweeper game code saved to a file with:
+    - Game board generation and mine placement
+    - Left-click to reveal cells
+    - Right-click to flag/unflag mines
+    - Win and lose condition detection
+    - Game timer and mine counter
+    - Multiple difficulty levels (beginner, intermediate, expert)
+    - Proper error handling with standard color names (no "SystemButtonFace" errors)
+  agent: programmer
+
+testing_task:
+  description: >
+    Thoroughly test the Minesweeper game to ensure quality, functionality, and user experience.
+    Create test cases for all game features, validate game mechanics, check for bugs,
+    verify difficulty levels work correctly, and ensure the user interface is intuitive.
+    use conda crewai environment to test the output generated .py code file.
+  expected_output: >
+    A comprehensive test report that includes:
+    - Test cases and scenarios executed
+    - Bugs and issues identified
+    - Performance evaluation
+    - User experience feedback
+    - Recommendations for improvements
+    - Confirmation that all features work as expected
+  agent: tester
+
+bug_fix_task:
+  description: >
+    Review the QA test report and fix all identified bugs in the Minesweeper game code.
+    Focus on critical bugs like unlimited flag placement (BUG-01), missing undo functionality (BUG-03),
+    and other high-priority issues. Also fix the specific "SystemButtonFace" color error.
+    Update the game code and save the fixed version to 'src/minersweeper_game.py'.
+  expected_output: >
+    Updated Minesweeper game code with all identified bugs fixed, including:
+    - Fixed flag limit enforcement (no more than total mines)
+    - Implemented undo functionality
+    - Fixed "SystemButtonFace" TclError by using standard color names
+    - Fixed any other bugs identified in the QA report
+    - Updated code saved to file
+  agent: programmer

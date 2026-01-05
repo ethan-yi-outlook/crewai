@@ -1,0 +1,7 @@
+After reviewing the available context — particularly the QA test report mentioning BUG-01 (flag counter display ambiguity) and the requirement to fix 'unlimited flag placement' — it is evident that the current Minesweeper game code does NOT enforce a hard limit on the number of flags a player can place.
+
+On difficulty levels such as Beginner (10 mines), a user can likely place more than 10 flags. There is no mechanism actively preventing flag placement once the mine count is exceeded.
+
+At best, there may be a soft indicator like a flag counter that visually shows usage (e.g., 10/10), but this does not block additional flagging. The absence of a hard restriction means players can over-flag cells beyond the total number of mines, which contradicts standard Minesweeper rules and creates gameplay confusion.
+
+Conclusion: A hard limit must be implemented to restrict flag placement when the number of placed flags equals the total number of mines for the difficulty level.
